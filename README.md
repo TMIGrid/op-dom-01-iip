@@ -1,1 +1,1 @@
-# op-dom-01-iip
+OP DOM 01 — Individual Infrastructure Protocol (IIP) establishes a structured framework for individual identity, legal capacity, records, evidence, rights, responsibilities, property, intellectual property, contracts, financial records, digital access, and governance.
