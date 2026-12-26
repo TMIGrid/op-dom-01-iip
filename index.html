@@ -1,1 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#03050b">
+<meta name="description" content="TMIGrid — Twelve Operating Domains. One Integrated Infrastructure.">
+<title>TMIGrid | Twelve Operating Domains</title>
 
+<style>
+:root {
+  --bg: #03050b;
+  --panel: rgba(13, 22, 39, .90);
+  --panel2: rgba(19, 32, 54, .82);
+  --white: #f4f7ff;
+  --muted: #a1afc2;
+  --cyan: #8fe8f0;
+  --blue: #8bb7ff;
+  --gold: #e6c783;
+  --border: rgba(185, 207, 240, .23);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--white);
+  background:
+    radial-gradient(ellipse at 50% 15%, #142744 0%, transparent 45%),
+    radial-gradient(ellipse at 15% 80%, #102c38 0%, transparent 35%),
+    radial-gradient(ellipse at 90% 80%, #201b3b 0%, transparent 35%),
+    var(--bg);
+  font-family: Inter, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+.container {
+  width: min(1380px, 92%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(3, 5, 11, .92);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: .16em;
+}
+
+.logo small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: .22em;
+}
+
+.navlinks {
+  display: flex;
+  gap: 20px;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.navlinks a:hover,
+a:hover {
+  color: var(--cyan);
+}
+
+.hero {
+  text-align: center;
+  padding: 90px 15px 55px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: .25em;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+h1 {
+  font-size: clamp(45px, 8vw, 92px);
+  letter-spacing: -.07em;
+  line-height: 1;
+  margin: 20px 0;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 760px;
+  margin: auto;
+  font-size: 16px;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  padding: 11px 18px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: rgba(255,255,255,.06);
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  cursor: pointer;
+}
+
+.btn.primary {
+  color: #07101c;
+  background: #f4f7ff;
+  border-color: white;
+}
+
+.section-heading {
+  text-align: center;
+  margin: 70px 0 30px;
+}
+
+.section-heading h2 {
+  font-size: 27px;
+  letter-spacing: -.04em;
+  margin: 0 0 8px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.dom-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.domain {
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+  padding: 23px;
+  background: linear-gradient(145deg, var(--panel2), var(--panel));
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  position: relative;
+  overflow: hidden;
+  transition: .25s ease;
+}
+
+.domain:hover {
+  transform: translateY(-5px);
+  border-color: rgba(143, 232, 240, .65);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, .30);
+}
+
+.domain.foundation {
+  border-top: 2px solid var(--cyan);
+}
+
+.domain.oasis {
+  border-top: 2px solid var(--gold);
+}
+
+.number {
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .2em;
+}
+
+.oasis .number {
+  color: var(--gold);
+}
+
+.symbol {
+  font-size: 29px;
+  margin: 12px 0;
+}
+
+.domain h3 {
+  font-size: 21px;
+  margin: 0 0 4px;
+}
+
+.domain h4 {
+  font-size: 11px;
+  color: var(--cyan);
+  letter-spacing: .10em;
+  margin: 0 0 12px;
+}
+
+.oasis h4 {
+  color: var(--gold);
+}
+
+.domain p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0 0 15px;
+}
+
+.domain-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.domain-links a,
+.domain-links button {
+  display: inline-flex;
+  padding: 8px 11px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: white;
+  cursor: pointer;
+}
+
+.domain-links a:hover,
+.domain-links button:hover {
+  background: rgba(143,232,240,.13);
+  border-color: var(--cyan);
+}
+
+.repository {
+  margin-top: 80px;
+  border: 1px solid var(--border);
+  background: rgba(11, 19, 34, .85);
+  border-radius: 20px;
+  padding: 30px;
+}
+
+.repository h2 {
+  margin-top: 0;
+}
+
+.repo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.repo-link {
+  display: block;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255,255,255,.035);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.repo-link span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+.external {
+  margin-top: 80px;
+}
+
+.external-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.external-grid a {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 17px;
+  font-size: 12px;
+  font-weight: 800;
+  background: rgba(255,255,255,.04);
+}
+
+.external-grid span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.principle {
+  margin: 75px auto;
+  padding: 35px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  max-width: 950px;
+  background: rgba(255,255,255,.035);
+}
+
+.principle h2 {
+  color: var(--cyan);
+}
+
+.principle p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 35px 10px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+
+@media(max-width:900px) {
+  .dom-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .external-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .repo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:600px) {
+  .navlinks {
+    display: none;
+  }
+  .dom-grid,
+  .external-grid,
+  .repo-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    padding-top: 65px;
+  }
+  .repository {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#top" class="logo">
+        TMIGRID
+        <small>TAYLOR MADE INFRASTRUCTURE GROUP</small>
+      </a>
+
+      <div class="navlinks">
+        <a href="#foundation">FOUNDATION</a>
+        <a href="#oasis">O.A.S.I.S.</a>
+        <a href="#repository">REPOSITORY</a>
+        <a href="#platforms">PLATFORMS</a>
+      </div>
+
+      <a class="btn" href="https://github.com/TMIGrid">
+        GITHUB ↗
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero container">
+  <div class="eyebrow">
+    Taylor Made Infrastructure Group
+  </div>
+
+  <h1>TMIGrid</h1>
+
+  <p>
+    Twelve Operating Domains. One Integrated Infrastructure.
+    Six foundational infrastructure domains connect six
+    O.A.S.I.S. ecosystem domains through a centralized
+    infrastructure orchestration environment.
+  </p>
+
+  <div class="hero-actions">
+    <a class="btn primary" href="#foundation">
+      EXPLORE 12 OP DOMS
+    </a>
+    <a class="btn" href="#repository">
+      DOMAIN REPOSITORY
+    </a>
+  </div>
+</section>
+
+<section id="foundation" class="container">
+  <div class="section-heading">
+    <div class="eyebrow">Operating Domains 01–06</div>
+    <h2>Foundational Infrastructure</h2>
+    <p>
+      The six foundational domains provide the infrastructure
+      capabilities used throughout the TMIGrid ecosystem.
+    </p>
+  </div>
+
+  <div class="dom-grid">
+
+    <article class="domain foundation" id="opdom01">
+      <div class="number">OP DOM 01</div>
+      <div class="symbol">◈</div>
+      <h3>IIP</h3>
+      <h4>INDIVIDUAL INFRASTRUCTURE PROTOCOL</h4>
+      <p>
+        Organizes individual identity, legal capacities,
+        records, evidence, rights, responsibilities, property,
+        contracts, credentials and continuity.
+      </p>
+      <div class="domain-links">
+        <a href="https://github.com/TMIGrid/op-dom-01-iip">
+          IIP REPOSITORY ↗
+        </a>
+        <a href="https://github.com/TMIGrid/op-dom-01-iip/tree/main/standards">
+          IIP STANDARDS ↗
+        </a>
+      </div>
+    </article>
+
+    <article class="domain foundation" id="opdom02">
+      <div class="number">OP DOM 02</div>
+      <div class="symbol">▦</div>
+      <h3>GI</h3>
+      <h4>GOOGLE INFRASTRUCTURE</h4>
+      <p>
+        Digital operating environment for records,
+        communication, collaboration, maps, intelligence,
+        automation and cloud infrastructure.
+      </p>
+      <div class="domain-links">
+        <a href="https://workspace.google.com/" target="_blank" rel="noopener">
+          WORKSPACE ↗
+        </a>
+        <a href="https://drive.google.com/" target="_blank" rel="noopener">
+          DRIVE ↗
+        </a>
+        <a href="https://gemini.google.com/" target="_blank" rel="noopener">
+          GEMINI ↗
+        </a>
+        <a href="https://cloud.google.com/" target="_blank" rel="noopener">
+          GOOGLE CLOUD ↗
+        </a>
+      </div>
+    </article>
+
+    <article class="domain foundation" id="opdom03">
+      <div class="number">OP DOM 03</div>
+      <div class="symbol">◎</div>
+      <h3>SWII</h3>
+      <h4>SEA-WEB INFRA-INDEX</h4>
+      <p>
+        Domain-extension intelligence, discovery,
+        classification, monitoring, analytics and
+        digital exchange infrastructure.
+      </p>
+      <div class="domain-links">
+        <a href="https://www.iana.org/domains/root/db" target="_blank" rel="noopener">
+          IANA ROOT DATABASE ↗
+        </a>
+        <a href="https://www.icann.org/" target="_blank" rel="noopener">
+          ICANN ↗
+        </a>
+      </div>
+    </article>
+
+    <article class="domain foundation" id="opdom04">
+      <div class="number">OP DOM 04</div>
+      <div class="symbol">⌘</div>
+      <h3>LINKTREE</h3>
+      <h4>PUBLIC ACCESS GATEWAYS</h4>
+      <p>
+        Public-facing navigation and destination gateways
+        for individuals, organizations, leagues, teams,
+        services and campaigns.
+      </p>
+      <div class="domain-links">
+        <a href="https://linktr.ee/" target="_blank" rel="noopener">
+          LINKTREE ↗
+        </a>
+        <a href="https://linktr.ee/admin" target="_blank" rel="noopener">
+          ADMIN ↗
+        </a>
+      </div>
+    </article>
+
+    <article class="domain foundation" id="opdom05">
+      <div class="number">OP DOM 05</div>
+      <div class="symbol">◇</div>
+      <h3>STRIPE</h3>
+      <h4>FINANCIAL TRANSACTION INFRASTRUCTURE</h4>
+      <p>
+        Payment acceptance, subscriptions, invoices,
+        connected-account structures and transaction
+        records.
+      </p>
+      <div class="domain-links">
+        <a href="https://dashboard.stripe.com/" target="_blank" rel="noopener">
+          STRIPE DASHBOARD ↗
+        </a>
+        <a href="https://stripe.com/connect" target="_blank" rel="noopener">
+          STRIPE CONNECT ↗
+        </a>
+      </div>
+    </article>
+
+    <article class="domain foundation" id="opdom06">
+      <div class="number">OP DOM 06</div>
+      <div class="symbol">◉</div>
+      <h3>DOT.BAND</h3>
+      <h4>CONNECTED IDENTITY & ACCESS</h4>
+      <p>
+        Connected profiles, participant identifiers,
+        QR/NFC access, membership roles and
+        permitted digital interactions.
+      </p>
+      <div class="domain-links">
+        <a href="https://dot.band/" target="_blank" rel="noopener">
+          DOT.BAND ↗
+        </a>
+        <a href="https://dotprofile.com/" target="_blank" rel="noopener">
+          DOT.PROFILE ↗
+        </a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="oasis" class="container">
+  <div class="section-heading">
+    <div class="eyebrow">Operating Domains 07–12</div>
+    <h2>O.A.S.I.S. Network Ecosystem</h2>
+    <p>
+      Six ecosystem domains coordinate identity,
+      competition, physical events, commerce,
+      media and network intelligence.
+    </p>
+  </div>
+
+  <div class="dom-grid">
+
+    <article class="domain oasis" id="opdom07">
+      <div class="number">OP DOM 07</div>
+      <div class="symbol">◉</div>
+      <h3>IDENTITY & MEMBERSHIP</h3>
+      <h4>PARTICIPANT INFRASTRUCTURE</h4>
+      <p>
+        Athlete, coach, staff, team, leadership,
+        vendor and partner identity and membership records.
+      </p>
+      <div class="domain-links">
+        <a href="#opdom06">DOT.BAND FOUNDATION</a>
+        <a href="#opdom02">GOOGLE INFRASTRUCTURE</a>
+      </div>
+    </article>
+
+    <article class="domain oasis" id="opdom08">
+      <div class="number">OP DOM 08</div>
+      <div class="symbol">⌁</div>
+      <h3>LEAGUE & COMPETITION</h3>
+      <h4>SPORTS OPERATING INFRASTRUCTURE</h4>
+      <p>
+        League administration, teams, divisions,
+        eligibility, rules, schedules, standings,
+        competition and season results.
+      </p>
+      <div class="domain-links">
+        <a href="#opdom02">GOOGLE INFRASTRUCTURE</a>
+        <a href="#opdom07">IDENTITY SYSTEM</a>
+      </div>
+    </article>
+
+    <article class="domain oasis" id="opdom09">
+      <div class="number">OP DOM 09</div>
+      <div class="symbol">⌖</div>
+      <h3>EVENTS & VENUES</h3>
+      <h4>PHYSICAL OPERATIONS</h4>
+      <p>
+        Facilities, locations, logistics, event planning,
+        ticketing, attendance, venue operations
+        and physical access.
+      </p>
+      <div class="domain-links">
+        <a href="https://maps.google.com/" target="_blank" rel="noopener">
+          GOOGLE MAPS ↗
+        </a>
+        <a href="https://www.google.com/mymaps" target="_blank" rel="noopener">
+          MY MAPS ↗
+        </a>
+      </div>
+    </article>
+
+    <article class="domain oasis" id="opdom10">
+      <div class="number">OP DOM 10</div>
+      <div class="symbol">◇</div>
+      <h3>COMMERCE & NIL</h3>
+      <h4>ECONOMIC PARTICIPATION</h4>
+      <p>
+        Sponsorship, name-image-likeness agreements,
+        merchandise, licensing, partnerships,
+        tickets and revenue reporting.
+      </p>
+      <div class="domain-links">
+        <a href="https://dashboard.stripe.com/" target="_blank" rel="noopener">
+          STRIPE DASHBOARD ↗
+        </a>
+        <a href="https://stripe.com/connect" target="_blank" rel="noopener">
+          STRIPE CONNECT ↗
+        </a>
+      </div>
+    </article>
+
+    <article class="domain oasis" id="opdom11">
+      <div class="number">OP DOM 11</div>
+      <div class="symbol">▷</div>
+      <h3>MEDIA & DISTRIBUTION</h3>
+      <h4>CONTENT INFRASTRUCTURE</h4>
+      <p>
+        Broadcasting, streaming, video, photography,
+        music, publishing, promotional content
+        and distribution rights.
+      </p>
+      <div class="domain-links">
+        <a href="https://www.muvi.com/" target="_blank" rel="noopener">
+          MUVI ↗
+        </a>
+        <a href="https://studio.youtube.com/" target="_blank" rel="noopener">
+          YOUTUBE STUDIO ↗
+        </a>
+      </div>
+    </article>
+
+    <article class="domain oasis" id="opdom12">
+      <div class="number">OP DOM 12</div>
+      <div class="symbol">⌬</div>
+      <h3>INTELLIGENCE & GOVERNANCE</h3>
+      <h4>NETWORK-WIDE OVERSIGHT</h4>
+      <p>
+        Reporting, analytics, governance, compliance,
+        authorized AI agents, risk monitoring,
+        audit and operational continuity.
+      </p>
+      <div class="domain-links">
+        <a href="https://cloud.google.com/" target="_blank" rel="noopener">
+          GOOGLE CLOUD ↗
+        </a>
+        <a href="https://lookerstudio.google.com/" target="_blank" rel="noopener">
+          LOOKER STUDIO ↗
+        </a>
+        <a href="https://github.com/TMIGrid" target="_blank" rel="noopener">
+          GITHUB ↗
+        </a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="repository" class="container repository">
+  <div class="eyebrow">TMIGrid Control Structure</div>
+  <h2>Operating Domain Repository</h2>
+  <p style="color:var(--muted);font-size:13px">
+    Each Operating Domain maintains its own documentation,
+    standards, interfaces, workflows and governance records.
+  </p>
+
+  <div class="repo-grid">
+    <a class="repo-link" href="https://github.com/TMIGrid/op-dom-01-iip">
+      OP DOM 01 — IIP
+      <span>Individual Infrastructure Protocol</span>
+    </a>
+
+    <a class="repo-link" href="#opdom02">
+      OP DOM 02 — GI
+      <span>Google Infrastructure</span>
+    </a>
+
+    <a class="repo-link" href="#opdom03">
+      OP DOM 03 — SWII
+      <span>SEA-WEB INFRA-INDEX</span>
+    </a>
+
+    <a class="repo-link" href="#opdom04">
+      OP DOM 04 — Linktree
+      <span>Public Access Gateways</span>
+    </a>
+
+    <a class="repo-link" href="#opdom05">
+      OP DOM 05 — Stripe
+      <span>Financial Transactions</span>
+    </a>
+
+    <a class="repo-link" href="#opdom06">
+      OP DOM 06 — DOT.BAND
+      <span>Connected Identity & Access</span>
+    </a>
+
+    <a class="repo-link" href="#opdom07">
+      OP DOM 07 — Identity
+      <span>Identity & Membership</span>
+    </a>
+
+    <a class="repo-link" href="#opdom08">
+      OP DOM 08 — Competition
+      <span>League & Competition</span>
+    </a>
+
+    <a class="repo-link" href="#opdom09">
+      OP DOM 09 — Events
+      <span>Events & Venues</span>
+    </a>
+
+    <a class="repo-link" href="#opdom10">
+      OP DOM 10 — Commerce
+      <span>Commerce & NIL</span>
+    </a>
+
+    <a class="repo-link" href="#opdom11">
+      OP DOM 11 — Media
+      <span>Media & Distribution</span>
+    </a>
+
+    <a class="repo-link" href="#opdom12">
+      OP DOM 12 — Intelligence
+      <span>Intelligence & Governance</span>
+    </a>
+  </div>
+</section>
+
+<section id="platforms" class="container external">
+  <div class="section-heading">
+    <div class="eyebrow">Infrastructure Platform Connections</div>
+    <h2>External Infrastructure Access</h2>
+    <p>
+      Direct access to the major platforms used throughout
+      the TMIGrid operating environment.
+    </p>
+  </div>
+
+  <div class="external-grid">
+    <a href="https://mail.google.com/" target="_blank" rel="noopener">
+      GMAIL
+      <span>Communication and identity access</span>
+    </a>
+
+    <a href="https://drive.google.com/" target="_blank" rel="noopener">
+      GOOGLE DRIVE
+      <span>Documents and records</span>
+    </a>
+
+    <a href="https://docs.google.com/" target="_blank" rel="noopener">
+      GOOGLE DOCS
+      <span>Documentation</span>
+    </a>
+
+    <a href="https://sheets.google.com/" target="_blank" rel="noopener">
+      GOOGLE SHEETS
+      <span>Data and registers</span>
+    </a>
+
+    <a href="https://forms.google.com/" target="_blank" rel="noopener">
+      GOOGLE FORMS
+      <span>Intake and information collection</span>
+    </a>
+
+    <a href="https://gemini.google.com/" target="_blank" rel="noopener">
+      GEMINI
+      <span>Conversational AI</span>
+    </a>
+
+    <a href="https://notebooklm.google.com/" target="_blank" rel="noopener">
+      NOTEBOOKLM
+      <span>Research and knowledge assistance</span>
+    </a>
+
+    <a href="https://github.com/TMIGrid" target="_blank" rel="noopener">
+      GITHUB
+      <span>Code and repository management</span>
+    </a>
+  </div>
+</section>
+
+<section class="principle container">
+  <div class="eyebrow">TMIGrid Operating Principle</div>
+  <h2>People Participate. Infrastructure Connects.</h2>
+  <p>
+    Authorized routine operations are automated.
+    Human leadership retains accountability for
+    consequential decisions.
+  </p>
+  <p>
+    The six foundational domains supply the infrastructure.
+    The six O.A.S.I.S. domains use that infrastructure
+    to coordinate participation, competition,
+    commerce, events, media and intelligence.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <strong>TMIGrid — Taylor Made Infrastructure Group LLC</strong>
+  <p>TWELVE OPERATING DOMAINS · ONE INTEGRATED INFRASTRUCTURE</p>
+  <p>© 2026 TMIGrid. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
